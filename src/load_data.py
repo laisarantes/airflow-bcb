@@ -13,3 +13,6 @@ def load_data(df, postgres_conn_id="postgres_astro"):
         replace=True,
         replace_index=["data_fechamento", "codigo"],
     )
+    
+    
+ 

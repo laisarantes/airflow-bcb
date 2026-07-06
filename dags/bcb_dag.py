@@ -7,10 +7,14 @@ from src.load import load_data
 
 @dag(
     dag_id="cotacoes_bcb",
-    schedule="@daily",
+    description="Pipeline ETL para cotações do Banco Central",
     start_date=datetime(2023, 1, 1),
-    catchup=False
+    schedule="@daily",
+    catchup=False,
+    default_args=default_args,
+    tags=["ETL", "Banco Central", "CSV", "PostgreSQL"],
 )
+
 def cotacoes_bcb():
 
     @task
@@ -30,3 +34,5 @@ def cotacoes_bcb():
     load(df)
 
 dag = cotacoes_bcb()
+
+
